@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasser Ghouraf – Ingénieur-Mathématicien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2240;
+    --navy-mid: #1a3a6b;
+    --navy-light: #2a5298;
+    --accent: #c8a96e;
+    --accent-light: #e8d5a3;
+    --cream: #f8f5ef;
+    --cream-dark: #ede9e0;
+    --text: #1a1a2e;
+    --text-mid: #3d4b6b;
+    --text-soft: #6b7a99;
+    --white: #ffffff;
+    --border: rgba(15, 34, 64, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .nav-brand {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--accent-light);
+    letter-spacing: 0.04em;
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    transition: color 0.2s;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent-light);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  #home {
+    background: var(--navy);
+    padding: 5rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 169, 110, 0.15);
+  }
+
+  #home::after {
+    content: '';
+    position: absolute;
+    bottom: 20px; left: 60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 169, 110, 0.08);
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1.5px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta span {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-meta span::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    padding: 0.65rem 1.6rem;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .contact-btn:hover {
+    background: var(--accent);
+    color: var(--navy);
+  }
+
+  .initials-badge {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'EB Garamond', serif;
+    font-size: 2rem;
+    color: var(--accent-light);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 4rem 3rem;
+  }
+
+  section:nth-child(even) {
+    background: var(--white);
+  }
+
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  /* ── RESEARCH INTERESTS ── */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .interest-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .interest-card h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .interest-card p {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+
+  /* ── NEWS ── */
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .news-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    padding-top: 0.15rem;
+  }
+
+  .news-text {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .news-text strong {
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.5rem;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--text-soft);
+    padding-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  .exp-period .org {
+    color: var(--accent);
+    font-size: 0.72rem;
+    margin-top: 0.2rem;
+    display: block;
+  }
+
+  .exp-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-content .location {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-bottom: 0.6rem;
+  }
+
+  .exp-content ul {
+    padding-left: 1rem;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .exp-content ul li { margin-bottom: 0.25rem; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .project-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 1.4rem;
+    position: relative;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--navy);
+    opacity: 0.12;
+  }
+
+  .project-card h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .project-card p {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    background: var(--cream-dark);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    margin: 4px 3px 0 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .skill-group ul {
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+  }
+
+  .skill-group ul li {
+    padding: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .skill-group ul li::before {
+    content: '·';
+    color: var(--accent);
+    font-size: 1.2rem;
+    line-height: 0;
+    margin-top: 2px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    text-decoration: none;
+  }
+
+  .contact-link .icon {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .refs-box {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    padding: 1.4rem 1.6rem;
+  }
+
+  .refs-box h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .ref-item {
+    margin-bottom: 0.9rem;
+  }
+
+  .ref-item strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .ref-item span {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+
+  .ref-item a {
+    font-size: 0.8rem;
+    color: var(--navy-light);
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 2rem 3rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+    #home { padding: 3rem 1.2rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .initials-badge { display: none; }
+    h1 { font-size: 2.2rem; }
+    section { padding: 2.5rem 1.2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Yasser Ghouraf</span>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Accueil</a></li>
+    <li><a href="#research">Recherche</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Ingénieur–Mathématicien</div>
+      <h1>Yasser<br>Ghouraf</h1>
+      <p class="hero-desc">
+        Étudiant en Master en Automatique des Systèmes Intelligents (Lyon 1).
+        Recherches orientées vers la commande optimale, la modélisation de systèmes dynamiques
+        et le couplage entre modèles physiques (EDP) et approches orientées données.
+      </p>
+      <div class="hero-meta">
+        <span>Master ISA — Université Claude Bernard Lyon 1</span>
+        <span>Stage Recherche — INRAE (UMR MISTEA), Montpellier</span>
+        <span>Lyon, France</span>
+      </div>
+      <a href="mailto:ghourafyasser2@gmail.com" class="contact-btn">Prendre contact</a>
+    </div>
+    <div class="initials-badge">YG</div>
+  </div>
+</section>
+
+<!-- RESEARCH INTERESTS -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">Thématiques</div>
+    <h2>Intérêts de Recherche</h2>
+
+    <div class="interests-grid">
+      <div class="interest-card">
+        <h3>Commande Optimale</h3>
+        <p>Principe du Maximum de Pontryagin, méthodes de tir indirect, arcs singuliers, propriété de Turnpike.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Systèmes Dynamiques</h3>
+        <p>Modélisation non-linéaire, observateurs de haut gain, backstepping, linéarisation par bouclage.</p>
+      </div>
+      <div class="interest-card">
+        <h3>EDP & Calcul Scientifique</h3>
+        <p>Schémas aux différences finies, équations de Saint-Venant, convection-diffusion, stabilité numérique.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Modélisation Hybride</h3>
+        <p>Couplage First-Principles et data-driven, jumeaux numériques, diagnostic de procédés industriels.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Automatique Industrielle</h3>
+        <p>MPC, SCADA/supervision (AVEVA, PcVue), DCS, automatisation d'infrastructures énergétiques.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Programmation Scientifique</h3>
+        <p>Julia, Python (NumPy, SciPy), MATLAB/Simulink, C/C++, méthodes numériques appliquées.</p>
+      </div>
+    </div>
+
+    <p style="font-size: 0.92rem; color: var(--text-mid); line-height: 1.8;">
+      Orienté vers la recherche doctorale, je cherche à développer des méthodes numériques robustes
+      pour l'optimisation de systèmes complexes en environnement multidisciplinaire — à l'interface
+      entre mathématiques appliquées, automatique théorique et ingénierie des procédés.
+    </p>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="section-label">Actualités</div>
+    <h2>Dernières Nouvelles</h2>
+
+    <div class="news-list">
+      <div class="news-item">
+        <span class="news-date">Avr. 2026</span>
+        <span class="news-text">Début du stage de recherche à l'<strong>INRAE UMR MISTEA (Montpellier)</strong> — optimisation énergétique de la filtration membranaire par le Principe du Maximum de Pontryagin.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2024–2025</span>
+        <span class="news-text">Poursuite du <strong>Master en Automatique des Systèmes Intelligents</strong> à l'Université Claude Bernard Lyon 1 — spécialisation en commande optimale, systèmes non-linéaires et intelligence artificielle.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Juin 2024</span>
+        <span class="news-text">Stage électrotechnique chez <strong>EEGM (Sidi Bel Abbès)</strong> — installations électriques industrielles, armoires de puissance/commande.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Parcours</div>
+    <h2>Expériences & Formation</h2>
+
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-period">
+          Avr. – Sept. 2026
+          <span class="org">INRAE · Montpellier</span>
+        </div>
+        <div class="exp-content">
+          <h3>Stage Recherche — Modélisation & Commande Optimale</h3>
+          <div class="location">UMR MISTEA</div>
+          <ul>
+            <li>Application du PMP pour l'optimisation énergétique de la filtration membranaire.</li>
+            <li>Développement d'algorithmes de tir indirect, analyse des arcs singuliers (crochets de Lie).</li>
+            <li>Étude théorique de la propriété de Turnpike et analyse de convergence (Julia).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          Mar. 2022 – Juin 2022
+          <span class="org">Sonatrach · Skikda</span>
+        </div>
+        <div class="exp-content">
+          <h3>Stage — Instrumentation & Automatisme</h3>
+          <div class="location">Divisions GNL & RA1K</div>
+          <ul>
+            <li>Maintenance de boucles de régulation sur unités de liquéfaction de gaz naturel.</li>
+            <li>Calibration de transmetteurs (pression, température, niveau) en zone ATEX.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          En cours
+          <span class="org">Lyon 1</span>
+        </div>
+        <div class="exp-content">
+          <h3>Master — Automatique des Systèmes Intelligents</h3>
+          <div class="location">Université Claude Bernard Lyon 1</div>
+          <ul>
+            <li>Commande Optimale, Observateurs Non-linéaires, Systèmes à Paramètres Distribués.</li>
+            <li>IA & Analyse de Données, SCADA, Électronique de Puissance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">
+          Obtenu
+          <span class="org">Lyon 1</span>
+        </div>
+        <div class="exp-content">
+          <h3>Licence — Électronique, Énergie Électrique, Automatique</h3>
+          <div class="location">Université Claude Bernard Lyon 1</div>
+          <ul>
+            <li>Systèmes de Commande Linéaire, Traitement du Signal, Électrotechnique.</li>
+            <li>Programmation Microcontrôleurs, Électromagnétisme.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Travaux</div>
+    <h2>Projets Scientifiques</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Optimisation de Trajectoire Interplanétaire</h3>
+        <p>Maximisation du rayon final pour un transfert Terre–Mars à temps fixe. Méthode de tir, analyse des arcs de poussée maximale.</p>
+        <div><span class="tag">PMP</span><span class="tag">Julia</span><span class="tag">tir indirect</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>EDP de Saint-Venant</h3>
+        <p>Analyse numérique de rupture de barrage et remplissage de canaux. Différences finies, analyse de stabilité et convergence.</p>
+        <div><span class="tag">EDP</span><span class="tag">Python</span><span class="tag">différences finies</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>Simulation Convection-Diffusion</h3>
+        <p>Modélisation d'un lit fixe 1D. Résolution numérique des équations de transport de chaleur et de masse.</p>
+        <div><span class="tag">transport</span><span class="tag">MATLAB</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>Commande Non-linéaire — PVTOL</h3>
+        <p>Loi de commande pour aéronef à décollage vertical. Backstepping et linéarisation par bouclage, système sous-actionné.</p>
+        <div><span class="tag">backstepping</span><span class="tag">non-linéaire</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>Observateur de Haut Gain</h3>
+        <p>Estimation d'état en temps réel d'un pendule inversé à partir de mesures bruitées.</p>
+        <div><span class="tag">observateurs</span><span class="tag">Luenberger</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>Modélisation Hybride — Échangeur Pignat</h3>
+        <p>Couplage First-Principles et data-driven pour améliorer la précision du diagnostic d'un échangeur de chaleur.</p>
+        <div><span class="tag">hybride</span><span class="tag">data-driven</span><span class="tag">thermique</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Outils</div>
+    <h2>Compétences Techniques</h2>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Mathématiques</h3>
+        <ul>
+          <li>Commande Optimale (PMP)</li>
+          <li>Commande Prédictive (MPC)</li>
+          <li>Stabilité de Lyapunov</li>
+          <li>Méthode des éléments finis</li>
+          <li>Tir indirect</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Programmation</h3>
+        <ul>
+          <li>Julia</li>
+          <li>Python (NumPy, SciPy)</li>
+          <li>MATLAB / Simulink</li>
+          <li>C / C++</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Industriel</h3>
+        <ul>
+          <li>TIA Portal</li>
+          <li>Unity Pro / Machine Expert</li>
+          <li>PcVue / AVEVA</li>
+          <li>ANSYS</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Langues</h3>
+        <ul>
+          <li>Français — bilingue</li>
+          <li>Anglais — bilingue</li>
+          <li>Arabe — maternel</li>
+          <li>Suédois, Hébreu — bases</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2>Me Contacter</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info" style="max-width: 520px;">
+        <p>
+          N'hésitez pas à me contacter pour des opportunités de recherche doctorale, des collaborations
+          scientifiques, ou toute question relative à mes travaux en commande optimale et mathématiques appliquées.
+        </p>
+
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:ghourafyasser2@gmail.com">
+            <div class="icon">@</div>
+            ghourafyasser2@gmail.com
+          </a>
+          <a class="contact-link" href="tel:+33783928052">
+            <div class="icon">☎</div>
+            +33 7 83 92 80 52
+          </a>
+          <a class="contact-link" href="#">
+            <div class="icon" style="font-size: 0.65rem;">LI</div>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <span>Yasser Ghouraf</span> · Lyon, France · Ingénieur-Mathématicien
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
